@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Semangat Terus, Diell</title>
+  <meta name="claude:search" content="Kartu ucapan semangat interaktif bertema gelap dan pink, berisi pesan, tautan lagu, ceklis harian, dan tombol kirim semangat.">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Font Google: Plus Jakarta Sans & Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-glow: #ff2a85;
+      --bg-dark: #0d0b12;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-serif-accent {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Cahaya latar melayang */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, -30px) scale(1.1); }
+    }
+
+    /* Efek kaca gelap (glass-card) */
+    .glass-card {
+      background: rgba(24, 20, 34, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 42, 133, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 42, 133, 0.12);
+    }
+
+    /* Animasi piringan hitam berputar */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 8s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Animasi emoji melayang ke atas */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-160px) scale(1.3) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      animation: floatUp 1.8s ease-out forwards;
+    }
+
+    /* Animasi denyut lembut */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.5); }
+      50% { box-shadow: 0 0 0 14px rgba(255, 42, 133, 0); }
+    }
+
+    .btn-pulse {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    /* Animasi batang equalizer */
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+
+    .eq-active .bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-active .bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+    .eq-active .bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+    .eq-active .bar-4 { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center px-4 py-8 relative">
+
+  <!-- Cahaya Latar -->
+  <div class="ambient-orb w-72 h-72 bg-pink-600/40 -top-16 -left-16"></div>
+  <div class="ambient-orb w-80 h-80 bg-purple-700/30 bottom-0 -right-20" style="animation-delay: 2s;"></div>
+
+  <!-- 1) LAYAR PEMBUKA -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-[#0d0b12]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700">
+    <div class="w-20 h-20 rounded-full bg-pink-500/20 border border-pink-500/40 flex items-center justify-center mb-6 btn-pulse">
+      <svg class="w-10 h-10 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+    <p class="text-xs uppercase tracking-[0.25em] text-pink-400 font-semibold mb-2">Ada Pesan & Lagu Buat Kamu</p>
+    <h1 class="font-serif-accent italic text-3xl text-white mb-3">Hai, Diell ✨</h1>
+    <p class="text-sm text-slate-300 max-w-xs mb-8 leading-relaxed">
+      Pencet tombol di bawah buat buka, terus putar lagunya ya.
+    </p>
+    <button onclick="openCard()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-pink-600/30 active:scale-95 transition">
+      Buka Kartu 💌
+    </button>
+  </div>
+
+  <!-- 2) BAR ATAS -->
+  <div class="w-full max-w-md flex items-center justify-between mb-4 z-10">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
+      <span class="text-xs font-medium text-pink-300/90 tracking-wider uppercase">Kartu Semangat</span>
+    </div>
+  </div>
+
+  <!-- KARTU UTAMA -->
+  <main class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-7 z-10 relative overflow-hidden">
+
+    <!-- 3) Pemutar Lagu Kita -->
+    <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5 mb-6">
+      <div class="flex items-center gap-3.5">
+        <div id="vinylDisc" class="w-12 h-12 rounded-full bg-gradient-to-tr from-pink-600 via-rose-500 to-amber-300 p-0.5 flex-shrink-0 vinyl-spinning vinyl-paused shadow-md">
+          <div class="w-full h-full rounded-full bg-[#14111c] flex items-center justify-center">
+            <div class="w-3.5 h-3.5 rounded-full bg-pink-500 border-2 border-white"></div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="playerStatusBadge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300">Lagu Buat Kamu</span>
+            <div id="eqBars" class="flex items-end gap-0.5 h-4">
+              <span class="w-0.5 bg-pink-400 rounded-full h-1.5 bar-1"></span>
+              <span class="w-0.5 bg-pink-400 rounded-full h-2.5 bar-2"></span>
+              <span class="w-0.5 bg-pink-400 rounded-full h-1.5 bar-3"></span>
+              <span class="w-0.5 bg-pink-400 rounded-full h-2 bar-4"></span>
+            </div>
+          </div>
+          <p class="text-sm font-semibold text-white truncate mt-1">Lagu Kita 🎶</p>
+        </div>
+        <button id="playSoundBtn" onclick="toggleSound()" aria-label="Putar lagu" class="w-10 h-10 rounded-full bg-pink-500 text-white flex items-center justify-center flex-shrink-0">▶</button>
+      </div>
+
+      <audio id="cardSong" src="diell_sound.mp4" preload="metadata"></audio>
+      <p id="songHint" class="mt-2 text-center text-[10px] text-slate-400">Tekan tombol ▶ untuk memutar lagu</p>
+    </div>
+
+    <!-- 4) Judul Sapaan -->
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-medium mb-3">
+        <span>✨</span> <span>Tetap Jaga Diri</span>
+      </div>
+      <h2 class="font-serif-accent italic text-2xl sm:text-3xl text-white leading-snug">
+        Semangat Terus, <span class="text-pink-400">Diell</span>!
+      </h2>
+    </div>
+
+    <!-- 5) Isi Pesan -->
+    <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 mb-6">
+      <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+        haiiiiii cintaaaaaaa<br><br>gimana hari harinyaa sayangg??? sehat terus yaaa sayangg semangat juga dongggg, makasii yaa bebee sllu usahain buat akoohhh<br><br>jaga kesehatan jugaa sayangg, makan cukup, tidur yang teraturr, terus kalo ada apa apa sllu omongin ke aku yaaa bebeee, love uu always ❤️❤️❤️<br><br>sama satu lagii, kurangin yaa sayangg rokoknyaa, aku bukan ngelarang cuma ngingetin aja jangan sering bnget yaa cintaa u knww its dangerous, jadi batasin yaa cintaa
+      </p>
+      <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+        <span>Dari: <strong class="text-pink-300 font-semibold">Sall</strong></span>
+        <span id="hugCounterBadge" class="text-pink-400 font-medium">0 Semangat Terkirim</span>
+      </div>
+    </div>
+
+    <!-- 6) Daftar Ceklis Harian -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Daftar Ceklis Hari Ini:</p>
+        <span id="checklistStatus" class="text-[11px] text-pink-300 font-medium hidden">Tersimpan! ✅</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-pink-500/40 transition">
+          <input type="checkbox" id="chk-rokok" class="recovery-chk accent-pink-500 w-4 h-4 rounded">
+          <span class="text-slate-200">Batasi rokoknya 🚭</span>
+        </label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-pink-500/40 transition">
+          <input type="checkbox" id="chk-air" class="recovery-chk accent-pink-500 w-4 h-4 rounded">
+          <span class="text-slate-200">Minum air putih 💧</span>
+        </label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-pink-500/40 transition">
+          <input type="checkbox" id="chk-makan" class="recovery-chk accent-pink-500 w-4 h-4 rounded">
+          <span class="text-slate-200">Makan cukup 🍲</span>
+        </label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-pink-500/40 transition">
+          <input type="checkbox" id="chk-tidur" class="recovery-chk accent-pink-500 w-4 h-4 rounded">
+          <span class="text-slate-200">Tidur teratur 😴</span>
+        </label>
+      </div>
+      <button id="saveChecklistBtn" onclick="saveChecklist()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-pink-500/30 text-pink-200 font-medium text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+        <span>💾</span> <span>Simpan Ceklis</span>
+      </button>
+    </div>
+
+    <!-- 7) Tombol Kirim Semangat -->
+    <button onclick="sendVirtualHug(event)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-600/25 active:scale-95 transition">
+      <span>🤗</span> <span>Kirim Semangat</span>
+    </button>
+  </main>
+
+  <script>
+    let hugCount = 0;
+    let isPlayerActive = false;
+
+    function toggleSound() {
+      const audio = document.getElementById('cardSong');
+      if (audio.paused) {
+        audio.play().catch(() => {
+          document.getElementById('songHint').textContent = 'Lagu belum bisa diputar. Coba tekan tombol sekali lagi ya.';
+        });
+      } else audio.pause();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const audio = document.getElementById('cardSong');
+      const button = document.getElementById('playSoundBtn');
+      const disc = document.getElementById('vinylDisc');
+      const badge = document.getElementById('playerStatusBadge');
+      const bars = document.getElementById('eqBars');
+      const hint = document.getElementById('songHint');
+      audio.addEventListener('play', () => {
+        isPlayerActive = true;
+        button.textContent = 'Ⅱ'; button.setAttribute('aria-label', 'Jeda lagu');
+        disc.classList.remove('vinyl-paused'); bars.classList.add('eq-active');
+        badge.textContent = 'Sedang Diputar'; hint.textContent = 'Lagu sedang diputar 💗';
+      });
+      audio.addEventListener('pause', () => {
+        isPlayerActive = false;
+        button.textContent = '▶'; button.setAttribute('aria-label', 'Putar lagu');
+        disc.classList.add('vinyl-paused'); bars.classList.remove('eq-active');
+        badge.textContent = 'Lagu Buat Kamu'; hint.textContent = 'Tekan tombol ▶ untuk memutar lagu';
+      });
+      audio.addEventListener('ended', () => { audio.currentTime = 0; });
+      audio.addEventListener('error', () => { hint.textContent = 'File lagu tidak ditemukan. Pastikan diell_sound.mp4 satu folder dengan index.html.'; });
+    });
+
+    /**
+     * Memuat daftar ceklis yang tersimpan dari localStorage
+     */
+    function loadChecklist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('diell_checklist') || '{}');
+        document.querySelectorAll('.recovery-chk').forEach(chk => {
+          if (saved[chk.id]) chk.checked = true;
+        });
+      } catch (err) {
+        console.warn('Tidak dapat membaca localStorage:', err);
+      }
+    }
+
+    /**
+     * Menyimpan daftar ceklis ke localStorage dan menampilkan umpan balik
+     */
+    function saveChecklist() {
+      try {
+        const state = {};
+        let checkedCount = 0;
+        document.querySelectorAll('.recovery-chk').forEach(chk => {
+          state[chk.id] = chk.checked;
+          if (chk.checked) checkedCount++;
+        });
+        localStorage.setItem('diell_checklist', JSON.stringify(state));
+
+        const btn = document.getElementById('saveChecklistBtn');
+        const status = document.getElementById('checklistStatus');
+        btn.innerHTML = `<span>✅</span> <span>Ceklis Tersimpan (${checkedCount}/4)</span>`;
+        status.classList.remove('hidden');
+
+        setTimeout(() => {
+          btn.innerHTML = `<span>💾</span> <span>Simpan Ceklis</span>`;
+          status.classList.add('hidden');
+        }, 2200);
+      } catch (err) {
+        console.warn('Gagal menyimpan ceklis:', err);
+      }
+    }
+
+    function openCard() {
+      const overlay = document.getElementById('welcomeOverlay');
+      overlay.style.opacity = '0';
+      setTimeout(() => { overlay.style.display = 'none'; }, 700);
+    }
+
+    /**
+     * Menambah penghitung semangat dan memunculkan animasi emoji melayang
+     */
+    function sendVirtualHug(e) {
+      hugCount++;
+      document.getElementById('hugCounterBadge').textContent = `${hugCount} Semangat Terkirim`;
+      const emojis = ['🤗', '💖', '✨', '🤍', '🚭', '💪'];
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart text-2xl';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const offsetX = (Math.random() - 0.5) * 140;
+        const clientX = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+        const clientY = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
+        el.style.left = `${clientX + offsetX}px`;
+        el.style.top = `${clientY}px`;
+        el.style.animationDuration = `${1.3 + Math.random() * 0.8}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    // Muat daftar ceklis saat halaman dibuka
+    loadChecklist();
+  </script>
+</body>
+</html>
